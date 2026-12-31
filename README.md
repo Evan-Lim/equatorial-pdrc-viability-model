@@ -8,10 +8,10 @@ Reproducible computational code accompanying the manuscript:
 
 This repository provides the deterministic Python solver and plotting suite used to evaluate:
 
-1. **Spectral-Hemispherical Radiative Transfer (2.5 to 50.0 µm, 90 polar angles)** across continuous Beer-Lambert precipitable water vapour (PWV) scaling from 10 to 58 mm, broadband versus selective thermal emission crossover, and warm equatorial cloud-base corrections.
-2. **ISO 6946 Coupled Roof and Enclosure Screening** comparing uninsulated single-skin metal warehouses (holding identical interior surface resistance across bare and coated states), lightly insulated air-conditioned metal hubs, polyisocyanurate (PIR) cold-chain roofs, and separated roof-and-wall containerized battery storage shells.
-3. **Ambient-Dependent Chiller COP Sensitivity** quantifying peak afternoon electrical demand and annual HVAC cooling-savings shifts relative to constant-COP baselines.
-4. **Audited TMYx / NOAA IGRA v2.2 Meteorological Summaries** and sub-dew-point exposure sensitivity across Subang (Kuala Lumpur), Senai (Johor Bahru), and Changi (Singapore).
+1. **Spectral-Hemispherical Radiative Transfer (2.5 to 50.0 µm, 90 polar angles)** across continuous Beer-Lambert precipitable water vapour (PWV) scaling from 10 to 58 mm, Kirchhoff thermal emission-absorption balance, broadband versus selective crossover, warm equatorial cloud-base calibration, and mesh-convergence verification.
+2. **ISO 6946 Coupled Roof and Enclosure Screening** comparing uninsulated single-skin metal warehouses (holding identical interior surface resistance across bare and coated states), lightly insulated air-conditioned metal hubs, polyisocyanurate (PIR) cold-chain roofs, and separated roof-and-wall 75 m² active shells for containerised 40-foot battery storage enclosures.
+3. **Ambient-Dependent Chiller COP Sensitivity** using a quadratic condenser-temperature modifier to quantify peak afternoon electrical demand and annual HVAC cooling-savings shifts relative to constant-COP baselines.
+4. **Regional TMYx / NOAA IGRA v2.2 Meteorological Summaries** and sub-dew-point exposure sensitivity across Subang (Kuala Lumpur), Senai (Johor Bahru), and Changi (Singapore).
 
 ## Quick Start
 

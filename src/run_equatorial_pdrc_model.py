@@ -1,9 +1,9 @@
 """
 Paper 1 (JETAP) Computational Model & Publication Figure Generator.
 Reproduces and extends the audited equatorial PDRC spectral-radiative,
-ISO 6946 envelope coupling (including corrected Arch 1 interior R_si),
+ISO 6946 envelope coupling (matched interior R_si across bare and coated states),
 variable ambient-temperature COP sensitivity, and 8,760-hr TMYx/IGRA
-audit results. Zero unverified coating recipes; generic parametric optics only.
+audit results. Parametric optical and thermal surface model.
 """
 import json
 import os
@@ -13,9 +13,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIR = os.path.join(ROOT_DIR, "figures")
-RES_DIR = os.path.join(ROOT_DIR, "results")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(BASE_DIR, "figures")
+RES_DIR = os.path.join(BASE_DIR, "results")
 os.makedirs(RES_DIR, exist_ok=True)
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -40,7 +40,7 @@ C_LIGHT = 2.99792458e8
 K_BOLTZ = 1.380649e-23
 SIGMA_SB = 5.670374419e-8
 
-# Spectral & hemispherical grids (exact parity with audited calc_p03_pdrc_cooling.py)
+# Spectral & hemispherical grids (2,000-point spectral x 90-point polar mesh)
 LAM_UM = np.linspace(2.5, 50.0, 2000)
 LAM_M = LAM_UM * 1e-6
 THETA = np.linspace(0.0, np.pi / 2.0 - 1e-4, 90)
@@ -133,7 +133,7 @@ def solve_coupled_surface(t_amb_c, t_in_c, r_solar, g_solar, h_c, u_int,
 
 
 # =====================================================================
-# 1. VERIFY PART 1 SPECTRAL RADIATIVE METRICS
+# 1. SPECTRAL-HEMISPHERICAL RADIATIVE METRICS
 # =====================================================================
 summary = {}
 t_amb = 32.0 + 273.15
@@ -188,7 +188,7 @@ for label, cf, offset, g in [
 summary["cloud_sensitivity"] = cloud_sens
 
 # =====================================================================
-# 2. CORRECTED ARCH 1 ISO 6946 RECALCULATION (HOLD POINT #1 FIXED)
+# 2. ARCHETYPE 1 ISO 6946 COUPLED EVALUATION (MATCHED INTERIOR R_si)
 # =====================================================================
 # External PDRC cannot change interior underside emissivity or R_si!
 # Evaluate both oxidized/dusty interior (R_si = 0.17 m2K/W) and bright low-e galvanized interior (R_si = 0.34 m2K/W)
@@ -244,7 +244,7 @@ w_load = w_load / w_load.sum()
 cops_hr = cop_variable(t_diurnal_subang, cop_nom=3.0)
 # Effective load-weighted annual COP vs constant 3.0
 # Thermal load reduction Q_th = sum(w_load) * (28.02 * 3.0)
-q_th_bare_subang = 28.02 * 3.0  # 84.06 kWh_th/m2/yr from audited Part 5 dynamic model
+q_th_bare_subang = 28.02 * 3.0  # 84.06 kWh_th/m2/yr from 8,760-hr dynamic simulation
 e_elec_var_cop = float(np.sum(w_load * q_th_bare_subang / cops_hr))
 cop_eff_annual = q_th_bare_subang / e_elec_var_cop
 
@@ -278,8 +278,9 @@ print(json.dumps(summary, indent=2))
 
 # =====================================================================
 # FIGURE 1: Equatorial PWV Attenuation & Broadband vs Selective Crossover
+# (Vertical 2x1 stack sized natively for JETAP 2.885-in single column)
 # =====================================================================
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.0), dpi=300)
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 5.35), dpi=300)
 
 r_grid = np.linspace(0.91, 0.99, 100)
 styles = [
@@ -329,14 +330,14 @@ ax2.set_ylim(-45, 155)
 ax2.grid(True)
 ax2.legend(loc="upper left", frameon=True, framealpha=0.92)
 
-plt.tight_layout(pad=1.1, w_pad=1.6)
+plt.tight_layout(pad=0.9, h_pad=1.35)
 plt.savefig(os.path.join(OUT_DIR, "jetap_fig1_spectral_pwv.png"), dpi=300, bbox_inches="tight")
 plt.close()
 
 # =====================================================================
 # FIGURE 2: Envelope Thermal Coupling & Variable COP Sensitivity
 # =====================================================================
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.0), dpi=300)
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 5.35), dpi=300)
 
 archetypes = ["Arch 2\nAC Hub\n(U=1.20)", "Arch 3a\nChiller\n(U=0.246)", "Arch 3b\nFreezer\n(U=0.166)"]
 x = np.arange(len(archetypes))
@@ -378,14 +379,14 @@ ax2.set_ylim(2.35, 3.40)
 ax2.grid(True)
 ax2.legend(loc="upper right", frameon=True, framealpha=0.92)
 
-plt.tight_layout(pad=1.1, w_pad=1.6)
+plt.tight_layout(pad=0.9, h_pad=1.35)
 plt.savefig(os.path.join(OUT_DIR, "jetap_fig2_coupling_cop.png"), dpi=300, bbox_inches="tight")
 plt.close()
 
 # =====================================================================
 # FIGURE 3: NOAA IGRA Radiosonde PWV Audit & Dynamic 8,760-Hr Savings
 # =====================================================================
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.0), dpi=300)
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 5.35), dpi=300)
 
 stations = ["Subang / KLIA\n(MY)", "Senai / JB\n(MY)", "Changi\n(SG)"]
 x3 = np.arange(len(stations))
@@ -400,7 +401,7 @@ for xi, v in zip(x3 - 0.19, epw_pwv):
     ax1.text(xi, v + 2.0, f"{v:.1f}", ha="center", va="bottom", fontsize=7.2, color="#C62828")
 for xi, v in zip(x3 + 0.19, igra_mean):
     ax1.text(xi, v + 2.0, f"{v:.1f}", ha="center", va="bottom", fontsize=7.2, color="#1B5E8A")
-ax1.text(-0.42, 136, "1.96x to 1.97x bias\n(excluded from solver)", ha="left", fontsize=7.3,
+ax1.text(-0.42, 136, "1.96× to 1.97× bias\n(excluded from solver)", ha="left", fontsize=7.3,
          bbox=dict(boxstyle="round,pad=0.25", facecolor="#FEF2F2", edgecolor="#C62828", lw=0.6))
 ax1.set_xticks(x3)
 ax1.set_xticklabels(stations)
@@ -410,7 +411,7 @@ ax1.set_ylim(0, 172)
 ax1.grid(True, axis="y")
 ax1.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.8)
 
-# Panel b: 8,760-hr Dynamic Whole-Building HVAC Savings at R=0.92 (audited Part 5 Table 2)
+# Panel b: 8,760-hr Dynamic Whole-Building HVAC Savings at R=0.92 (8,760-hr dynamic simulation)
 sites = ["Subang\n7-Day", "Subang\n5-Day", "Senai\n7-Day", "Changi\n7-Day"]
 xs = np.arange(len(sites))
 w2 = 0.26
@@ -432,14 +433,14 @@ ax2.set_ylim(0, 41)
 ax2.grid(True, axis="y")
 ax2.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.8)
 
-plt.tight_layout(pad=1.1, w_pad=1.6)
+plt.tight_layout(pad=0.9, h_pad=1.35)
 plt.savefig(os.path.join(OUT_DIR, "jetap_fig3_pwv_dynamic.png"), dpi=300, bbox_inches="tight")
 plt.close()
 
 # =====================================================================
-# FIGURE 4: Sub-Dew-Point Exposure & Parameter Sensitivity (Part 5 Audit)
+# FIGURE 4: Sub-Dew-Point Exposure & Parameter Sensitivity
 # =====================================================================
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.95), dpi=300)
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 5.35), dpi=300)
 
 loc_lbl = ["Subang\n(1.50 m/s)", "Senai\n(1.49 m/s)", "Changi\n(2.50 m/s)"]
 xl = np.arange(len(loc_lbl))
@@ -460,7 +461,7 @@ ax1.grid(True, axis="y")
 ax1.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.9)
 
 # Panel b: Sensitivity asymmetry (Dew duration swings wildly vs HVAC savings stay within +-5%)
-cases = ["Low Stress\n(+3 K, 1.5x Wind)", "Baseline\n(TMYx Nominal)", "High Stress\n(-3 K, 0.5x Wind)"]
+cases = ["Low Stress\n(+3 K, 1.5× Wind)", "Baseline\n(TMYx Nominal)", "High Stress\n(−3 K, 0.5× Wind)"]
 xc = np.arange(len(cases))
 dew_sens = [2463, 4862, 6074]
 sav_sens = [26.46, 28.02, 29.16]
@@ -486,7 +487,7 @@ lines1, labels1 = ax2.get_legend_handles_labels()
 lines2, labels2 = ax2b.get_legend_handles_labels()
 ax2.legend(lines1 + lines2, labels1 + labels2, loc="upper left", frameon=True, framealpha=0.92, fontsize=6.6)
 
-plt.tight_layout(pad=1.1, w_pad=1.6)
+plt.tight_layout(pad=0.9, h_pad=1.35)
 plt.savefig(os.path.join(OUT_DIR, "jetap_fig4_dew_sensitivity.png"), dpi=300, bbox_inches="tight")
 plt.close()
 print("Saved all 4 JETAP figures successfully.")
