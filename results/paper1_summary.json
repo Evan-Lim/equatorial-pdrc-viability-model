@@ -1,0 +1,98 @@
+{
+  "pwv_clear_sky": {
+    "10": {
+      "eps_sky_eff": 0.7197,
+      "net_ir_w_m2": 127.02,
+      "pnet_0984": 111.02,
+      "pnet_0970": 97.02,
+      "r_breakeven": 0.873
+    },
+    "41": {
+      "eps_sky_eff": 0.8866,
+      "net_ir_w_m2": 51.38,
+      "pnet_0984": 35.38,
+      "pnet_0970": 21.38,
+      "r_breakeven": 0.9486
+    },
+    "48": {
+      "eps_sky_eff": 0.9038,
+      "net_ir_w_m2": 43.59,
+      "pnet_0984": 27.59,
+      "pnet_0970": 13.59,
+      "r_breakeven": 0.9564
+    },
+    "58": {
+      "eps_sky_eff": 0.9231,
+      "net_ir_w_m2": 34.85,
+      "pnet_0984": 18.85,
+      "pnet_0970": 4.85,
+      "r_breakeven": 0.9652
+    }
+  },
+  "broadband_vs_selective": {
+    "crossover_dt_C": -1.31,
+    "crossover_pnet_W_m2": 13.5,
+    "gain_at_plus15C_W_m2": 58.59
+  },
+  "cloud_sensitivity": {
+    "clear_0pct": {
+      "eps_sky_eff": 0.8866,
+      "bb_pnet": 21.38,
+      "sel_pnet": 17.04
+    },
+    "cloud35_legacy_m8K": {
+      "eps_sky_eff": 0.8778,
+      "bb_pnet": 32.9,
+      "sel_pnet": 17.68
+    },
+    "cloud35_warm_m4p5K": {
+      "eps_sky_eff": 0.8925,
+      "bb_pnet": 26.2,
+      "sel_pnet": 14.67
+    },
+    "cloud85_warm_m4p5K": {
+      "eps_sky_eff": 0.901,
+      "bb_pnet": 35.87,
+      "sel_pnet": 14.07
+    },
+    "overcast100_warm_m3K": {
+      "eps_sky_eff": 0.9221,
+      "bb_pnet": 30.82,
+      "sel_pnet": 10.57
+    }
+  },
+  "arch1_corrected": {
+    "oxidized_underside_Rsi_0.17": {
+      "U_ISO_W_m2K": 4.762,
+      "U_int_W_m2K": 5.882,
+      "peak_Ts_bare_C": 58.37,
+      "peak_Ts_pdrc_C": 34.53,
+      "delta_Ts_C": -23.84,
+      "peak_qin_bare_W_m2": 143.32,
+      "peak_qin_pdrc_W_m2": 3.09,
+      "delta_qin_W_m2": 140.23
+    },
+    "bright_galv_underside_Rsi_0.34": {
+      "U_ISO_W_m2K": 2.632,
+      "U_int_W_m2K": 2.941,
+      "peak_Ts_bare_C": 63.0,
+      "peak_Ts_pdrc_C": 34.61,
+      "delta_Ts_C": -28.4,
+      "peak_qin_bare_W_m2": 85.3,
+      "peak_qin_pdrc_W_m2": 1.78,
+      "delta_qin_W_m2": 83.52
+    }
+  },
+  "variable_cop_sensitivity": {
+    "subang_bare_const_COP3_kWh_m2": 28.02,
+    "subang_bare_var_COP_T_kWh_m2": 30.78,
+    "pct_increase_annual_T_only": 9.83,
+    "subang_bare_var_COP_T_PLR_kWh_m2": 31.29,
+    "pct_increase_annual_T_PLR": 11.68,
+    "effective_annual_COP_T_only": 2.731,
+    "peak_14h_COP": 2.604,
+    "peak_We_m2_const_COP3": 10.3,
+    "peak_We_m2_var_COP": 11.87,
+    "pct_increase_peak_kW": 15.2
+  }
+}
