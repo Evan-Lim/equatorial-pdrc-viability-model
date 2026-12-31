@@ -297,8 +297,8 @@ for pwv, lbl, col, ls in styles:
 ax1.axhline(0, color="black", linewidth=0.8, linestyle=":")
 ax1.axvline(0.949, color="#1B5E8A", linewidth=0.7, linestyle=":")
 ax1.axvline(0.965, color="#C62828", linewidth=0.7, linestyle=":")
-ax1.annotate("Break-even\n0.949 to 0.965", xy=(0.957, 2), xytext=(0.915, 38),
-             arrowprops=dict(arrowstyle="->", color="#333333", lw=0.7), fontsize=7.2)
+ax1.annotate("Break-even\n0.949 to 0.965", xy=(0.957, 2), xytext=(0.914, 12),
+             arrowprops=dict(arrowstyle="->", color="#333333", lw=0.7), fontsize=7.0)
 ax1.set_xlabel("Broadband Solar Reflectance, $R_{\\mathrm{solar}}$ (-)")
 ax1.set_ylabel("Midday Clear-Sky $P_{\\mathrm{net}}$ (W m$^{-2}$)")
 ax1.set_title("(a) Humidity Attenuation Across PWV Regimes")
@@ -352,8 +352,8 @@ for xi, v in zip(x - w, s_bare):
     ax1.text(xi, v + 0.6, f"{v:.1f}", ha="center", va="bottom", fontsize=7.2)
 for xi, v in zip(x, s_aged):
     ax1.text(xi, v + 0.6, f"{v:.1f}", ha="center", va="bottom", fontsize=7.2)
-ax1.annotate("PIR insulation chokes\nsavings by 70 to 73%", xy=(1.3, 8.8), xytext=(0.95, 19.5),
-             arrowprops=dict(arrowstyle="->", color="#C62828", lw=0.8), fontsize=7.2, color="#C62828")
+ax1.annotate("PIR insulation chokes\nsavings by 70 to 73%", xy=(1.3, 8.8), xytext=(0.78, 14.5),
+             arrowprops=dict(arrowstyle="->", color="#C62828", lw=0.8), fontsize=7.0, color="#C62828")
 ax1.set_xticks(x)
 ax1.set_xticklabels(archetypes)
 ax1.set_ylabel("Annual Roof Cooling Saved (kWh m$^{-2}$ yr$^{-1}$)")
@@ -398,18 +398,18 @@ ax1.bar(x3 - 0.19, epw_pwv, width=0.36, color="#C62828", label="TMYx EPW Col. 28
 ax1.bar(x3 + 0.19, igra_mean, width=0.36, color="#1B5E8A", label="NOAA IGRA v2.2 Mean")
 ax1.scatter(x3 + 0.19, igra_p99, color="#111111", marker="^", s=34, zorder=5, label="IGRA 99th Percentile")
 for xi, v in zip(x3 - 0.19, epw_pwv):
-    ax1.text(xi, v + 2.0, f"{v:.1f}", ha="center", va="bottom", fontsize=7.2, color="#C62828")
+    ax1.text(xi, v + 3.0, f"{v:.1f}", ha="center", va="bottom", fontsize=7.0, color="#C62828")
 for xi, v in zip(x3 + 0.19, igra_mean):
-    ax1.text(xi, v + 2.0, f"{v:.1f}", ha="center", va="bottom", fontsize=7.2, color="#1B5E8A")
-ax1.text(-0.42, 136, "1.96× to 1.97× bias\n(excluded from solver)", ha="left", fontsize=7.3,
+    ax1.text(xi, v - 14.0, f"{v:.1f}", ha="center", va="center", fontsize=6.9, color="white", fontweight="bold")
+ax1.text(-0.42, 152, "1.96× to 1.97× bias\n(excluded from solver)", ha="left", fontsize=6.9,
          bbox=dict(boxstyle="round,pad=0.25", facecolor="#FEF2F2", edgecolor="#C62828", lw=0.6))
 ax1.set_xticks(x3)
 ax1.set_xticklabels(stations)
 ax1.set_ylabel("Precipitable Water Vapour (mm)")
 ax1.set_title("(a) TMYx EPW vs. Observed IGRA Soundings")
-ax1.set_ylim(0, 172)
+ax1.set_ylim(0, 202)
 ax1.grid(True, axis="y")
-ax1.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.8)
+ax1.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.4)
 
 # Panel b: 8,760-hr Dynamic Whole-Building HVAC Savings at R=0.92 (8,760-hr dynamic simulation)
 sites = ["Subang\n7-Day", "Subang\n5-Day", "Senai\n7-Day", "Changi\n7-Day"]
@@ -461,7 +461,7 @@ ax1.grid(True, axis="y")
 ax1.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.9)
 
 # Panel b: Sensitivity asymmetry (Dew duration swings wildly vs HVAC savings stay within +-5%)
-cases = ["Low Stress\n(+3 K, 1.5× Wind)", "Baseline\n(TMYx Nominal)", "High Stress\n(−3 K, 0.5× Wind)"]
+cases = ["Low Stress\n(+3K, 1.5×v)", "Baseline\n(TMYx)", "High Stress\n(−3K, 0.5×v)"]
 xc = np.arange(len(cases))
 dew_sens = [2463, 4862, 6074]
 sav_sens = [26.46, 28.02, 29.16]
@@ -477,8 +477,9 @@ ax2.grid(True, axis="y")
 
 ax2b = ax2.twinx()
 b2 = ax2b.plot(xc + 0.16, sav_sens, color=color2, marker="o", linewidth=1.8, markersize=5, label="HVAC Saved (kWh/m$^2$/yr)")
-for xi, v in zip(xc + 0.16, sav_sens):
-    ax2b.text(xi, v + 0.7, f"{v:.2f}", ha="center", va="bottom", fontsize=7.1, color=color2)
+for idx_s, (xi, v) in enumerate(zip(xc + 0.16, sav_sens)):
+    x_off = -0.10 if idx_s == 2 else 0.0
+    ax2b.text(xi + x_off, v + 0.7, f"{v:.2f}", ha="center", va="bottom", fontsize=7.0, color=color2)
 ax2b.set_ylabel("HVAC Savings (kWh m$^{-2}$ yr$^{-1}$)", color=color2)
 ax2b.tick_params(axis="y", labelcolor=color2)
 ax2b.set_ylim(20, 36)
