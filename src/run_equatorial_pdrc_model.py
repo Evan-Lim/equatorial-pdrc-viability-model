@@ -280,7 +280,7 @@ print(json.dumps(summary, indent=2))
 # FIGURE 1: Equatorial PWV Attenuation & Broadband vs Selective Crossover
 # (Vertical 2x1 stack sized natively for JETAP 2.885-in single column)
 # =====================================================================
-fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 5.35), dpi=300)
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 4.70), dpi=300)
 
 r_grid = np.linspace(0.91, 0.99, 100)
 styles = [
@@ -337,7 +337,7 @@ plt.close()
 # =====================================================================
 # FIGURE 2: Envelope Thermal Coupling & Variable COP Sensitivity
 # =====================================================================
-fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 5.35), dpi=300)
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 4.70), dpi=300)
 
 archetypes = ["Arch 2\nAC Hub\n(U=1.20)", "Arch 3a\nChiller\n(U=0.246)", "Arch 3b\nFreezer\n(U=0.166)"]
 x = np.arange(len(archetypes))
@@ -386,7 +386,7 @@ plt.close()
 # =====================================================================
 # FIGURE 3: NOAA IGRA Radiosonde PWV Audit & Dynamic 8,760-Hr Savings
 # =====================================================================
-fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 5.35), dpi=300)
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 4.70), dpi=300)
 
 stations = ["Subang / KLIA\n(MY)", "Senai / JB\n(MY)", "Changi\n(SG)"]
 x3 = np.arange(len(stations))
@@ -440,7 +440,7 @@ plt.close()
 # =====================================================================
 # FIGURE 4: Sub-Dew-Point Exposure & Parameter Sensitivity
 # =====================================================================
-fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 5.35), dpi=300)
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.6, 4.70), dpi=300)
 
 loc_lbl = ["Subang\n(1.50 m/s)", "Senai\n(1.49 m/s)", "Changi\n(2.50 m/s)"]
 xl = np.arange(len(loc_lbl))
