@@ -250,8 +250,8 @@ cop_eff_annual = q_th_bare_subang / e_elec_var_cop
 
 # Afternoon peak (14:00, T_db = 33.9 C -> COP drops from 3.00 to 2.604)
 cop_peak_14 = float(cop_variable(33.9, cop_nom=3.0))
-# Audited peak electric reduction at constant COP=3.0 for Subang R=0.92 vs Bare is 10.3 We/m2
-p_pk_const = 10.3
+# Audited peak electric reduction at constant COP=3.0 for Subang R=0.92 vs Bare is 10.26 We/m2
+p_pk_const = 10.26
 p_pk_var = p_pk_const * (3.0 / cop_peak_14)
 
 # Also evaluate mild part-load degradation (PLR penalty factor 0.96 on light morning hours, 1.00 at peak)

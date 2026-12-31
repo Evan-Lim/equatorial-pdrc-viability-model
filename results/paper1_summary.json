@@ -91,8 +91,8 @@
     "pct_increase_annual_T_PLR": 11.68,
     "effective_annual_COP_T_only": 2.731,
     "peak_14h_COP": 2.604,
-    "peak_We_m2_const_COP3": 10.3,
-    "peak_We_m2_var_COP": 11.87,
+    "peak_We_m2_const_COP3": 10.26,
+    "peak_We_m2_var_COP": 11.82,
     "pct_increase_peak_kW": 15.2
   }
 }
